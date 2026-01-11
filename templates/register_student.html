@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Student</title>
+    <link rel="stylesheet" href="/static/styles.css">  <!-- Link to your CSS file -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 400px;
+            width: 100%;
+            animation: fadeIn 0.5s forwards, bounce 1s 0.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: #333;
+        }
+
+        .flash-message {
+            color: rgb(5, 5, 29);
+            margin-bottom: 15px;
+            opacity: 0;
+            animation: fadeIn 0.5s forwards;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+            font-size: 14px;
+        }
+
+        input[type="text"], input[type="email"], input[type="password"], input[type="number"], select {
+            width: 100%;
+            padding: 5px; /* Increased padding for better usability */
+            border: 2px solid #302b63; /* Border color */
+            border-radius: 5px;
+            margin-bottom: 15px;
+            outline: none;
+            font-size: 14px;
+            background-color: white; /* Light background color for inputs */
+            transition: border 0.3s ease, background-color 0.3s ease; /* Smooth transition */
+        }
+
+        input:focus {
+            border-color: #74ebd5; /* Change border color on focus */
+            background-color: #e0f7fa; /* Light teal background on focus */
+        }
+
+        input[type="number"]:focus {
+            background-color: #74ebd5; /* Light yellow background for number inputs */
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #302b63;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #66c4bb;
+        }
+
+        .back-to-dashboard {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .logout-button {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #302b63;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .logout-button:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Register Student</h1>
+        <form method="POST" action="/register_student">
+            <div class="form-group">
+                <label for="student_num">Student Number:</label>
+                <input type="number" id="student_num" name="student_num" placeholder="Enter Student Number" required>
+            </div>
+            <div class="form-group">
+                <label for="name">Student Name:</label>
+                <input type="text" id="name" name="name" placeholder="Enter Student Name" required>
+            </div>
+            <div class="form-group">
+                <label for="surname">Student Surname:</label>
+                <input type="text" id="surname" name="surname" placeholder="Enter Student Surname" required>
+            </div>
+            <div class="form-group">
+                <label for="age">Student Age:</label>
+                <input type="number" id="age" name="age" placeholder="Enter Student Age" required>
+            </div>
+            <div class="form-group">
+                <label for="year_of_study">Year Of Study:</label>
+                <input type="number" id="year_of_study" name="year_of_study" placeholder="Enter Year Of study" required>
+            </div>
+            <div class="form-group">
+                <label for="course">Student Course:</label>
+                <input type="text" id="course" name="course" placeholder="Enter Student Course" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" placeholder="Enter Password" required>
+            </div>
+            <button type="submit" class="btn">Register Student</button>
+        </form>
+        <div class="back-to-dashboard">
+            <a href="/parent_dashboard" class="btn">Back to Dashboard</a>
+        </div>
+    </div>
+    <a href="{{ url_for('logout') }}" class="logout-button">Logout</a>
+</body>
+</html>

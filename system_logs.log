@@ -1,0 +1,167 @@
+2024-09-22 21:32:17,830 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2024-09-22 21:32:17,830 - INFO - [33mPress CTRL+C to quit[0m
+2024-09-22 21:33:29,036 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2024-09-22 21:33:29,036 - INFO - [33mPress CTRL+C to quit[0m
+2024-09-22 21:33:48,612 - INFO - 127.0.0.1 - - [22/Sep/2024 21:33:48] "GET /admin_dashboard HTTP/1.1" 200 -
+2024-09-22 21:33:48,849 - INFO - 127.0.0.1 - - [22/Sep/2024 21:33:48] "[36mGET /static/styles.css HTTP/1.1[0m" 304 -
+2024-09-22 21:33:50,898 - INFO - 127.0.0.1 - - [22/Sep/2024 21:33:50] "GET /view_logs HTTP/1.1" 200 -
+2024-09-22 21:33:50,943 - INFO - 127.0.0.1 - - [22/Sep/2024 21:33:50] "[36mGET /static/styles.css HTTP/1.1[0m" 304 -
+2024-09-22 21:34:14,219 - INFO - 127.0.0.1 - - [22/Sep/2024 21:34:14] "GET /admin_dashboard HTTP/1.1" 200 -
+2024-09-22 21:34:14,277 - INFO - 127.0.0.1 - - [22/Sep/2024 21:34:14] "[36mGET /static/styles.css HTTP/1.1[0m" 304 -
+2024-09-22 21:34:15,904 - INFO - 127.0.0.1 - - [22/Sep/2024 21:34:15] "[33mGET /settings HTTP/1.1[0m" 404 -
+2024-09-22 21:34:18,699 - INFO - 127.0.0.1 - - [22/Sep/2024 21:34:18] "GET /view_logs HTTP/1.1" 200 -
+2024-09-22 21:34:18,758 - INFO - 127.0.0.1 - - [22/Sep/2024 21:34:18] "[36mGET /static/styles.css HTTP/1.1[0m" 304 -
+2024-09-22 23:36:53,306 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2024-09-22 23:36:53,338 - INFO - [33mPress CTRL+C to quit[0m
+2024-09-22 23:37:07,080 - INFO - 127.0.0.1 - - [22/Sep/2024 23:37:07] "GET /register HTTP/1.1" 200 -
+2024-09-22 23:37:10,692 - INFO - 127.0.0.1 - - [22/Sep/2024 23:37:10] "[36mGET /static/styles.css HTTP/1.1[0m" 304 -
+2024-09-22 23:37:38,747 - ERROR - Exception on /login [POST]
+Traceback (most recent call last):
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\sqlalchemy\engine\default.py", line 941, in do_execute
+    cursor.execute(statement, parameters)
+sqlite3.OperationalError: no such column: parents.first_name
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\flask\app.py", line 1473, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\flask\app.py", line 882, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CC\Documents\Software Engineering\App.py", line 40, in login
+    parent = Parent.query.filter_by(username=username).first()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\sqlalchemy\orm\query.py", line 2728, in first
+    return self.limit(1)._iter().first()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\sqlalchemy\orm\query.py", line 2827, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+                                                  ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\sqlalchemy\orm\session.py", line 2362, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\sqlalchemy\orm\session.py", line 2247, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\sqlalchemy\orm\context.py", line 305, in orm_execute_statement
+    result = conn.execute(
+             ^^^^^^^^^^^^^
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\sqlalchemy\engine\base.py", line 1418, in execute
+    return meth(
+           ^^^^^
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\sqlalchemy\sql\elements.py", line 515, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\sqlalchemy\engine\base.py", line 1640, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\sqlalchemy\engine\base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\sqlalchemy\engine\base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\sqlalchemy\engine\base.py", line 2355, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\sqlalchemy\engine\default.py", line 941, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such column: parents.first_name
+[SQL: SELECT parents.id AS parents_id, parents.username AS parents_username, parents.email AS parents_email, parents.password AS parents_password, parents.first_name AS parents_first_name, parents.last_name AS parents_last_name, parents.phone_number AS parents_phone_number 
+FROM parents 
+WHERE parents.username = ?
+ LIMIT ? OFFSET ?]
+[parameters: ('Tiwani', 1, 0)]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2024-09-22 23:37:39,031 - INFO - 127.0.0.1 - - [22/Sep/2024 23:37:39] "[35m[1mPOST /login HTTP/1.1[0m" 500 -
+2024-09-22 23:37:48,913 - ERROR - Exception on /login [POST]
+Traceback (most recent call last):
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\sqlalchemy\engine\default.py", line 941, in do_execute
+    cursor.execute(statement, parameters)
+sqlite3.OperationalError: no such column: parents.first_name
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\flask\app.py", line 1473, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\flask\app.py", line 882, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CC\Documents\Software Engineering\App.py", line 40, in login
+    parent = Parent.query.filter_by(username=username).first()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\sqlalchemy\orm\query.py", line 2728, in first
+    return self.limit(1)._iter().first()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\sqlalchemy\orm\query.py", line 2827, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+                                                  ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\sqlalchemy\orm\session.py", line 2362, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\sqlalchemy\orm\session.py", line 2247, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\sqlalchemy\orm\context.py", line 305, in orm_execute_statement
+    result = conn.execute(
+             ^^^^^^^^^^^^^
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\sqlalchemy\engine\base.py", line 1418, in execute
+    return meth(
+           ^^^^^
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\sqlalchemy\sql\elements.py", line 515, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\sqlalchemy\engine\base.py", line 1640, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\sqlalchemy\engine\base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\sqlalchemy\engine\base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\sqlalchemy\engine\base.py", line 2355, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\CC\Documents\Software Engineering\vflask\Lib\site-packages\sqlalchemy\engine\default.py", line 941, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such column: parents.first_name
+[SQL: SELECT parents.id AS parents_id, parents.username AS parents_username, parents.email AS parents_email, parents.password AS parents_password, parents.first_name AS parents_first_name, parents.last_name AS parents_last_name, parents.phone_number AS parents_phone_number 
+FROM parents 
+WHERE parents.username = ?
+ LIMIT ? OFFSET ?]
+[parameters: ('Tiwani', 1, 0)]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2024-09-22 23:37:48,916 - INFO - 127.0.0.1 - - [22/Sep/2024 23:37:48] "[35m[1mPOST /login HTTP/1.1[0m" 500 -
+2024-09-22 23:39:21,821 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2024-09-22 23:39:21,836 - INFO - [33mPress CTRL+C to quit[0m
+2024-09-22 23:39:27,857 - INFO - 127.0.0.1 - - [22/Sep/2024 23:39:27] "GET /login HTTP/1.1" 200 -
+2024-09-22 23:39:28,059 - INFO - 127.0.0.1 - - [22/Sep/2024 23:39:28] "[36mGET /static/styles.css HTTP/1.1[0m" 304 -
+2024-09-22 23:39:30,649 - INFO - 127.0.0.1 - - [22/Sep/2024 23:39:30] "GET /register HTTP/1.1" 200 -
+2024-09-22 23:39:30,772 - INFO - 127.0.0.1 - - [22/Sep/2024 23:39:30] "[36mGET /static/styles.css HTTP/1.1[0m" 304 -
+2024-09-22 23:39:47,974 - INFO - 127.0.0.1 - - [22/Sep/2024 23:39:47] "GET /register HTTP/1.1" 200 -
+2024-09-22 23:39:48,027 - INFO - 127.0.0.1 - - [22/Sep/2024 23:39:48] "[36mGET /static/styles.css HTTP/1.1[0m" 304 -

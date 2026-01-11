@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .attendance-section, .attendance-marking {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background-color: #ecf0f1;
+        }
+
+        .attendance-section h2, .attendance-marking h2 {
+            color: #2980b9;
+        }
+
+        button, .btn {
+            background-color: #2980b9;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover, .btn:hover {
+            background-color: #1a669c;
+        }
+
+        button:disabled {
+            background-color: #ccc; /* Greyed out color */
+            cursor: not-allowed;
+        }
+
+        .attendance-history {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .profile-icon {
+            width: 30px; /* Adjust size as needed */
+            height: 30px; /* Keep it proportional */
+            position: absolute; /* Position it absolutely on the page */
+            top: 5px; /* Adjust the distance from the top */
+            left: 10px; /* Adjust the distance from the right */
+            border-radius: 50%; /* Make it round */
+            cursor: pointer; /* Show pointer on hover to indicate clickability */
+        }
+        
+        .profile-icon:hover {
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); /* Add a subtle hover effect */
+        }
+
+        .profile-card img {
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+            margin-bottom: 20px;
+        }
+
+        .profile-card h2 {
+            font-size: 24px;
+            margin: 10px 0;
+        }
+
+        .profile-card .view-details-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            margin-top: 10px;
+            background-color: #007bff;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .profile-card .view-details-btn:hover {
+            background-color: #0056b3;
+        }
+
+        .logout-section {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .logout-section a {
+            color: #dc3545; /* Red for logout */
+            font-weight: bold;
+            text-decoration: none;
+        }
+    </style>
+    <script>
+        function getLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(savePosition);
+            } else {
+                alert("Geolocation is not supported by this browser.");
+            }
+        }
+
+        function savePosition(position) {
+            // Send the geolocation data to the backend
+            fetch('/save_location', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    latitude: position.coords.latitude,
+                    longitude: position.coords.longitude
+                })
+            }).then(response => {
+                if (response.ok) {
+                    console.log("Location saved successfully!");
+                } else {
+                    console.error("Failed to save location.");
+                }
+            });
+        }
+
+        function recordLocation() {
+            // Call this function on check-in or check-out
+            getLocation();
+        }
+    </script>
+
+
+    <script>
+        function disableAbsentButton() {
+            document.getElementById('absentBtn').disabled = true;
+        }
+
+        function handleCampusCheckIn() {
+            disableAbsentButton();
+            document.getElementById('checkInCampusBtn').disabled = true; // Disable check-in button after action
+            // Optionally, you can send an Ajax call here to the server to mark the attendance as present
+        }
+
+        function markAbsent() {
+            document.getElementById('absentBtn').disabled = true;
+            document.getElementById('checkInCampusBtn').disabled = true;
+            document.getElementById('checkOutCampusBtn').disabled = true;
+            document.getElementById('checkInBusBtn').disabled = true;
+            document.getElementById('checkOutBusBtn').disabled = true;
+            // You can also send a form submission here to mark the student as absent
+        }
+
+        window.onload = function() {
+            // Check if student has already checked in and disable "Absent" button
+            var hasCheckedIn = {{ 'true' if student.has_checked_in else 'false' }};
+            if (hasCheckedIn) {
+                disableAbsentButton();
+            }
+        };
+    </script>
+</head>
+<body onload="getLocation()">
+    <div class="container">
+        <h1>Welcome, {{ student.name }} {{ student.surname }}</h1>
+
+        <div class="profile-card">
+            <img src="/static/images/profile-icon.png" alt="Profile Icon">
+            <h2>{{ student.name }} {{ student.surname }}</h2>
+            <a href="{{ url_for('student_detail') }}" class="view-details-btn">Profile</a>
+        </div>
+
+        <!-- Attendance Check-In and Check-Out Section -->
+        <div class="attendance-section">
+            <h2>Bus Attendance</h2>
+            <form action="/check_in_bus" method="POST">
+                <button type="submit" class="btn" 
+                        {% if bus_checked_in or is_absent %} disabled {% endif %}>
+                    Check In (Bus)
+                </button>
+            </form>
+            <form action="/check_out_bus" method="POST">
+                <button type="submit" class="btn" 
+                        {% if bus_checked_out or is_absent or not bus_checked_in %} disabled {% endif %}>
+                    Check Out (Bus)
+                </button>
+            </form>
+        </div>
+        
+        <div class="attendance-section">
+            <h2>Campus Attendance</h2>
+            <form action="/check_in_campus" method="POST">
+                <button type="submit" class="btn" 
+                        {% if campus_checked_in or is_absent %} disabled {% endif %}>
+                    Check In (Campus)
+                </button>
+            </form>
+            <form action="/check_out_campus" method="POST">
+                <button type="submit" class="btn" 
+                        {% if campus_checked_out or is_absent or not campus_checked_in %} disabled {% endif %}>
+                    Check Out (Campus)
+                </button>
+            </form>
+        </div>
+        
+        <!-- Mark Absent Button -->
+        <div class="attendance-marking">
+            <h2>Mark Attendance</h2>
+            <form action="/mark_absent" method="POST" onsubmit="markAbsent()">
+                <button type="submit" id="absentBtn" class="btn">Mark as Absent</button>
+            </form>
+        </div>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                // Check if the "Mark as Absent" button was clicked earlier today
+                const today = new Date().toISOString().split('T')[0];
+                const lastAbsentDate = localStorage.getItem('lastAbsentDate');
+    
+                if (lastAbsentDate === today) {
+                    document.getElementById('markAbsentButton').disabled = true;
+                }
+            });
+    
+            function disableAbsentButton() {
+                // Disable the "Mark as Absent" button when check-in/check-out buttons are clicked
+                document.getElementById('markAbsentButton').disabled = true;
+            }
+    
+            function markAsAbsent() {
+                const today = new Date().toISOString().split('T')[0];
+                localStorage.setItem('lastAbsentDate', today); // Store today's date to track the action
+                document.getElementById('markAbsentButton').disabled = true; // Disable the absent button after clicking
+                alert('You have marked yourself as absent.');
+            }
+    
+            // Ensure the Mark Absent button can only be clicked once per day
+            document.querySelectorAll('.check-button').forEach(button => {
+                button.addEventListener('click', function() {
+                    document.getElementById('markAbsentButton').disabled = true;
+                });
+            });
+        </script>
+        
+        <!-- View Attendance Link -->
+        <div class="attendance-history">
+            <h2>Attendance History</h2>
+            <a href="{{ url_for('view_attendance') }}" class="btn">View Attendance History</a>
+        </div>
+
+        <!-- Logout Link -->
+        <div class="logout-section">
+            <a href="{{ url_for('logout') }}" class="btn">Logout</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register School Authority</title>
+    <link rel="stylesheet" href="/static/styles.css">  <!-- Link to your CSS file -->
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e);
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 15px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transform: translateY(-50px);
+            opacity: 0;
+            animation: fadeIn 0.5s forwards, bounce 1s 0.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        h1 {
+            text-align: center;
+            color: #343a40;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #302b63;
+            border-radius: 5px;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="password"]:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+
+        .btn {
+            width: 50%;
+            padding: 10px;
+            background-color: #302b63;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+        }
+
+        .back-to-dashboard {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back-to-dashboard a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+        }
+
+        .back-to-dashboard a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Register School Authority</h1>
+        <form method="POST" action="/register_school_authority">
+            <div class="form-group">
+                <label for="username">Authority Username:</label>
+                <input type="text" id="username" name="username"  required>
+            </div>
+            <div class="form-group">
+                <label for="email">Authority Email:</label>
+                <input type="email" id="email" name="email"  required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password"  required>
+            </div>
+            <div class="form-group">
+                <label for="first_name">Authority First Name:</label>
+                <input type="text" id="first_name" name="first_name"  required>
+            </div>
+            <div class="form-group">
+                <label for="last_name">Authority Last Name:</label>
+                <input type="text" id="last_name" name="last_name"  required>
+            </div>
+            <button type="submit" class="btn">Register Authority</button>
+        </form>
+        <div class="back-to-dashboard">
+            <a href="/admin_dashboard" class="btn">Back to Dashboard</a>
+        </div>
+    </div>
+</body>
+</html>

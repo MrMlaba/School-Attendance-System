@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css">  <!-- Link to your CSS file -->
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.5s forwards, bounce 1s 0.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+
+        h1 {
+            text-align: center;
+            color: #343a40;
+            margin-bottom: 20px;
+        }
+
+        .welcome-msg {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .welcome-msg h3 {
+            color: #007bff;
+            margin: 0;
+        }
+
+        .admin-actions {
+            margin-bottom: 30px;
+        }
+
+        .admin-actions h2 {
+            color: #343a40;
+        }
+
+        .admin-actions ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .admin-actions li {
+            margin: 10px 0;
+        }
+
+        .admin-actions a {
+            display: block;
+            padding: 10px 15px;
+            background-color: #e9ecef;
+            color: #007bff;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .admin-actions a:hover {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .btn {
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 20px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+        }
+
+        .logout {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Admin Dashboard</h1>
+        <div class="welcome-msg">
+            <h3>Welcome, Admin!</h3>
+            
+        </div>
+        <div class="admin-actions">
+            <h2>Manage the System</h2>
+            <ul>
+                <li><a href="/manage_users">Manage Users (Admin/Parents)</a></li>
+                <li><a href="/manage_students">Manage Students</a></li>
+                <li><a href="/login_records">View System Logs</a></li>
+               
+                <li><a href="/register_school_authority" class="btn">Register School Authority</a></li>
+            </ul>
+        </div>
+        <div class="logout">
+            <a href="/logout" class="btn">Logout</a>
+        </div>
+    </div>
+    
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit User</title>
+    <link rel="stylesheet" href="/static/styles.css">  <!-- Link to your CSS file -->
+    body {
+        font-family: 'Arial', sans-serif;
+        background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e);
+        display: flex;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        max-width: 600px;
+        margin: 50px auto;
+        padding: 15px;
+        background-color: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        transform: translateY(-50px);
+        opacity: 0;
+        animation: fadeIn 0.5s forwards, bounce 1s 0.5s forwards;
+    }
+
+    @keyframes fadeIn {
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes bounce {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+
+    h1 {
+        text-align: center;
+        color: #343a40;
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: bold;
+        color: #333;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+        width: 100%;
+        padding: 10px;
+        border: 2px solid #302b63;
+        border-radius: 5px;
+        box-sizing: border-box;
+        transition: border-color 0.3s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus {
+        border-color: #007bff;
+        outline: none;
+    }
+
+    .btn {
+        width: 50%;
+        padding: 10px;
+        background-color: #302b63;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+        background-color: #0056b3;
+    }
+
+    .back-to-dashboard {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .back-to-dashboard a {
+        text-decoration: none;
+        color: white;
+        font-weight: bold;
+    }
+
+    .back-to-dashboard a:hover {
+        text-decoration: underline;
+    }
+</head>
+<body>
+    <div class="container">
+        <h1>Edit User</h1>
+        <form method="POST" action="">
+            <input type="text" name="username" placeholder="Username" value="{{ user.username }}" required>
+            <input type="email" name="email" placeholder="Email" value="{{ user.email }}" required>
+            <input type="password" name="password" placeholder="Password (leave blank to keep current)">
+            <input type="text" name="first_name" placeholder="first_name" value="{{ user.first_name }}" required>
+            <input type="text" name="last_name" placeholder="last_name" value="{{ user.last_name }}" required>
+            <button type="submit" class="btn">Update User</button>
+        </form>
+        <div class="back-to-manage">
+            <a href="/manage_users" class="btn">Back to Manage Users</a>
+        </div>
+    </div>
+</body>
+</html>
